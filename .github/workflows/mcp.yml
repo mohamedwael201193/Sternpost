@@ -9,7 +9,7 @@ jobs:
     defaults: { run: { working-directory: mcp } }
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v6
         # Node 24: vitest's DefaultReporter uses Map.groupBy (needs Node 21+); on Node 20 a failed test crashed the reporter and erased the "Failed Tests" details from the log.
         with: { node-version: 24, cache: npm, cache-dependency-path: mcp/package-lock.json }
       - run: npm ci
